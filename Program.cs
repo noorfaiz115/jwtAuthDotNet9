@@ -1,4 +1,5 @@
 using jwtAuthDotNet9.Data;
+using jwtAuthDotNet9.Mappings;
 using jwtAuthDotNet9.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
@@ -25,7 +26,12 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJw
     IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(builder.Configuration["AppSettings:Token"]!))
 });
 
+builder.Services.AddAutoMapper(typeof(MappingProfile));
+
+
 builder.Services.AddScoped<IAuthService , AuthService>();
+builder.Services.AddScoped<ISuperHeroService , SuperHeroService>();
+
 var app = builder.Build();
 
 

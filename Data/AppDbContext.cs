@@ -12,5 +12,8 @@ namespace jwtAuthDotNet9.Data
 		}
 
 		public DbSet<User> Users { get; set; }
+		public DbSet<SuperHero> SuperHeroes { get; set; }
+
+
 	}
 }
